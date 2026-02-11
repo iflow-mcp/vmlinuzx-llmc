@@ -3,16 +3,16 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llmc"
+name = "iflow-mcp_vmlinuzx-llmc"
 version = "0.10.0"
 description = "LLM cost compression through intelligent RAG and multi-tier routing"
 authors = [{name="LLMC Core"}]
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = ["requests", "tomli; python_version<'3.11'", "typer", "rich", "tomli-w", "textual", "tomlkit", "simpleeval", "urllib3>=2.6.0"]
+dependencies = ["requests", "tomli; python_version<'3.11'", "typer", "rich", "tomli-w", "textual", "tomlkit", "simpleeval", "urllib3>=2.6.0", "mcp"]
 
 [project.optional-dependencies]
-rag = ["setuptools", "tree_sitter", "tree_sitter_languages", "click", "jsonschema", "sentence-transformers", "chromadb", "langchain", "watchdog", "gitpython", "pathspec", "pyyaml", "tqdm", "mcp", "psutil", "humanize", "mistune"]
+rag = ["setuptools", "tree_sitter", "tree_sitter_languages", "click", "jsonschema", "sentence-transformers", "chromadb", "langchain", "watchdog", "gitpython", "pathspec", "pyyaml", "tqdm", "psutil", "humanize", "mistune"]
 tui = ["typer", "rich", "textual"]
 daemon = ["uvicorn", "httpx"]
 agent = ["httpx", "click", "litellm>=1.50.0,<2.0.0"]
@@ -25,7 +25,7 @@ sidecar-full = ["pymupdf>=1.23.0", "python-docx>=1.0.0", "python-pptx>=0.6.21", 
 # Explicitly declare which top-level packages are part of the install.
 # This avoids setuptools' flat-layout safety check on unrelated dirs
 # like DOCS/, logs/, and legacy/.
-packages = ["llmc_mcp", "llmc", "llmc.backends", "llmc.te", "llmc.te.handlers", "llmc_agent", "llmc_agent.backends"]
+package-dir = {"" = "."}
 
 [project.scripts]
 llmc-cli = "llmc.main:app"
@@ -37,6 +37,7 @@ mchot = "llmc.mchot:main"
 mcschema = "llmc.mcschema:main"
 mcrun = "llmc.mcrun:main"
 llmc-mcp = "llmc_mcp.cli:main"
+llmc-mcp-server = "llmc_mcp.server:main"
 te = "llmc.te.cli:main"
 llmc-chat = "llmc_agent.cli:main"
 bx = "llmc_agent.cli:main"
